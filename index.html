@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>M&R HATS - Colección Oficial</title>
+  <style>
+    body { font-family: 'Helvetica', Arial, sans-serif; background-color: #0d0d0d; color: #ffffff; margin: 0; padding: 10px; padding-bottom: 80px; }
+    .header { text-align: center; padding: 20px 0; }
+    .logo-principal { width: 120px; height: auto; border-radius: 50%; border: 2px solid #25d366; padding: 5px; background: #1a1a1a; }
+    .nombre-marca { font-size: 26px; font-weight: bold; margin-top: 10px; letter-spacing: 2px; color: #ffffff; }
+    .confianza-bar { display: flex; justify-content: space-around; background: #1a1a1a; padding: 15px 5px; border-radius: 15px; margin-bottom: 25px; border: 1px solid #333; }
+    .confianza-item { text-align: center; font-size: 10px; font-weight: bold; color: #bbb; }
+    .confianza-item span { display: block; font-size: 18px; margin-bottom: 4px; }
+    .grid-productos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
+    .producto { background-color: #1a1a1a; border: 1px solid #333; border-radius: 15px; padding: 10px; text-align: center; position: relative; }
+    .tag-stock { position: absolute; top: 15px; left: 15px; background: #ff4d4d; color: white; font-size: 8px; padding: 4px 8px; border-radius: 5px; z-index: 10; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+    .contenedor-galeria { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 10px; margin-bottom: 8px; background-color: #000; -webkit-overflow-scrolling: touch; }
+    .contenedor-galeria::-webkit-scrollbar { display: none; }
+    .contenedor-galeria img { width: 100%; flex-shrink: 0; height: 145px; object-fit: cover; scroll-snap-align: center; cursor: pointer; }
+    .guia-swipe { font-size: 9px; color: #666; margin-bottom: 5px; text-transform: uppercase; }
+    .nombre-modelo { font-size: 12px; font-weight: bold; margin-bottom: 5px; height: 32px; display: block; color: #fff; line-height: 1.2; }
+    .precio { color: #25d366; font-weight: bold; margin-bottom: 8px; display: block; font-size: 16px; }
+    .selector-talla { width: 100%; padding: 6px; background-color: #222; border: 1px solid #444; border-radius: 6px; font-size: 10px; margin-bottom: 10px; color: white; }
+    .btn-wsp { background-color: #25d366; color: white; text-decoration: none; font-size: 11px; font-weight: bold; padding: 10px 0; border-radius: 8px; display: block; cursor: pointer; border: none; width: 100%; }
+    .seccion-testimonios { background-color: #111; border: 1px dashed #444; border-radius: 20px; padding: 20px 10px; margin-top: 20px; }
+    .testimonio-card { background-color: #1a1a1a; padding: 15px; border-radius: 15px; margin-bottom: 15px; border-left: 3px solid #25d366; text-align: left; }
+    .cliente-header { display: flex; align-items: center; margin-bottom: 10px; }
+    .cliente-foto { width: 40px; height: 40px; border-radius: 50%; margin-right: 12px; object-fit: cover; border: 1px solid #333; }
+    .contenedor-fotos-test { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .llegada-foto { width: 80px; height: 80px; border-radius: 10px; object-fit: cover; border: 1px solid #333; cursor: pointer; }
+    .txt-test { font-size: 12px; font-style: italic; color: #ccc; margin: 0; line-height: 1.4; }
+    .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); align-items: center; justify-content: center; }
+    .modal-slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; width: 100%; height: 100%; align-items: center; }
+    .modal-slider::-webkit-scrollbar { display: none; }
+    .modal-slider img { width: 100%; flex-shrink: 0; scroll-snap-align: center; max-height: 80vh; object-fit: contain; }
+    .cerrar-modal { position: absolute; top: 20px; right: 20px; color: white; font-size: 40px; background: rgba(255,255,255,0.1); border: none; border-radius: 50%; width: 50px; height: 50px; cursor: pointer; z-index: 10000; }
+    .btn-flotante { position:fixed; width:60px; height:60px; bottom:20px; right:20px; background-color:#25d366; color:#FFF; border-radius:50%; text-align:center; font-size:30px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index:100; display:flex; align-items:center; justify-content:center; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="https://i.ibb.co/yFFsdd4J/7510645124663100422-avatar-png.png" class="logo-principal">
+    <div class="nombre-marca">M&R HATS</div>
+    <p style="font-size: 11px; color: #25d366; margin-top: 5px; font-weight: bold; letter-spacing: 1px;">EXCLUSIVE FITTED CAPS</p>
+  </div>
+
+  <div class="confianza-bar">
+    <div class="confianza-item"><span>🚚</span> ENVÍOS TODO PERÚ</div>
+    <div class="confianza-item"><span>💎</span> CALIDAD PREMIUM</div>
+    <div class="confianza-item"><span>🔒</span> COMPRA SEGURA</div>
+  </div>
+
+  <div class="grid-productos">
+    <div class="producto">
+      <div class="tag-stock">STOCK LIMITADO</div>
+      <div class="contenedor-galeria" id="gal-1">
+        <img src="https://i.ibb.co/xqPGHD08/20251229-153629.png" onclick="abrirSlider('gal-1', 0)"> 
+        <img src="https://i.ibb.co/Kp57Ws8f/20251229-153629-1.png" onclick="abrirSlider('gal-1', 1)">
+        <img src="https://i.ibb.co/TMn1Jxhx/20251229-153629-2.png" onclick="abrirSlider('gal-1', 2)"> 
+        <img src="https://i.ibb.co/svrZHq87/20251229-153629-3.png" onclick="abrirSlider('gal-1', 3)">
+      </div>
+      <div class="guia-swipe">Desliza</div>
+      <span class="nombre-modelo">NY Yankees All Eyes On Me</span>
+      <span class="precio">S/ 55.00</span>
+      <select id="t1" class="selector-talla">
+        <option>7 1/8 (56.8 cm)</option><option>7 1/4 (57.7 cm)</option><option>7 3/8 (58.7 cm)</option><option>7 1/2 (59.6 cm)</option>
+      </select>
+      <button onclick="enviar('NY Yankees All Eyes On Me', 't1')" class="btn-wsp">PEDIR WHATSAPP</button>
+    </div>
+
+    <div class="producto">
+      <div class="tag-stock">STOCK LIMITADO</div>
+      <div class="contenedor-galeria" id="gal-2">
+        <img src="https://i.ibb.co/kCCfFX1/20251229-153629-4.png" onclick="abrirSlider('gal-2', 0)">
+        <img src="https://i.ibb.co/0jxTfKYt/20251229-153629-5.png" onclick="abrirSlider('gal-2', 1)">
+        <img src="https://i.ibb.co/n8KstJqJ/20251229-153629-6.png" onclick="abrirSlider('gal-2', 2)">
+        <img src="https://i.ibb.co/vvqm7RbF/20251229-153629-7.png" onclick="abrirSlider('gal-2', 3)">
+      </div>
+      <div class="guia-swipe">Desliza</div>
+      <span class="nombre-modelo">City of Angeles</span>
+      <span class="precio">S/ 55.00</span>
+      <select id="t2" class="selector-talla">
+        <option>7 1/8 (56.8 cm)</option><option>7 1/4 (57.7 cm)</option><option>7 3/8 (58.7 cm)</option><option>7 1/2 (59.6 cm)</option>
+      </select>
+      <button onclick="enviar('City of Angeles', 't2')" class="btn-wsp">PEDIR WHATSAPP</button>
+    </div>
+
+    <div class="producto">
+      <div class="tag-stock">STOCK LIMITADO</div>
+      <div class="contenedor-galeria" id="gal-3">
+        <img src="https://i.ibb.co/35w707Yg/20251229-153629-8.png" onclick="abrirSlider('gal-3', 0)">
+        <img src="https://i.ibb.co/KpkLKxRt/20251229-153629-9.png" onclick="abrirSlider('gal-3', 1)">
+        <img src="https://i.ibb.co/vx1SDF16/20251229-153629-10.png" onclick="abrirSlider('gal-3', 2)">
+        <img src="https://i.ibb.co/99HjK0RQ/20251229-153629-11.png" onclick="abrirSlider('gal-3', 3)">
+      </div>
+      <div class="guia-swipe">Desliza</div>
+      <span class="nombre-modelo">59 Fifty Day Collection</span>
+      <span class="precio">S/ 55.00</span>
+      <select id="t3" class="selector-talla">
+        <option>7 1/8 (56.8 cm)</option><option>7 1/4 (57.7 cm)</option><option>7 3/8 (58.7 cm)</option><option>7 1/2 (59.6 cm)</option>
+      </select>
+      <button onclick="enviar('59 Fifty Day Collection', 't3')" class="btn-wsp">PEDIR WHATSAPP</button>
+    </div>
+
+    <div class="producto">
+      <div class="tag-stock">STOCK LIMITADO</div>
+      <div class="contenedor-galeria" id="gal-4">
+        <img src="https://i.ibb.co/8LZLGhK8/20251229-153629-15.png" onclick="abrirSlider('gal-4', 0)">
+        <img src="https://i.ibb.co/Lzz73KcJ/20251229-153629-14.png" onclick="abrirSlider('gal-4', 1)">
+        <img src="https://i.ibb.co/wFc68VDc/20251229-153629-13.png" onclick="abrirSlider('gal-4', 2)">
+        <img src="https://i.ibb.co/F4nXbPKz/20251229-153629-16.png" onclick="abrirSlider('gal-4', 3)">
+      </div>
+      <div class="guia-swipe">Desliza</div>
+      <span class="nombre-modelo">New Era Graffiti</span>
+      <span class="precio">S/ 55.00</span>
+      <select id="t4" class="selector-talla">
+        <option>7 1/8 (56.8 cm)</option><option>7 1/4 (57.7 cm)</option><option>7 3/8 (58.7 cm)</option><option>7 1/2 (59.6 cm)</option>
+      </select>
+      <button onclick="enviar('New Era Graffiti', 't4')" class="btn-wsp">PEDIR WHATSAPP</button>
+    </div>
+  </div>
+
+  <div class="seccion-testimonios">
+    <h3 style="text-align:center; font-size:14px; margin-bottom: 20px; color: #25d366;">CLIENTES SATISFECHOS ✅</h3>
+    <div class="testimonio-card">
+      <div class="cliente-header">
+        <img src="https://i.ibb.co/zhHXqCTm/IMG-20251230-WA0050.jpg" class="cliente-foto">
+        <div><span style="font-weight:bold; font-size:13px;">John Alexis</span><br><span style="color:#FFD700; font-size:11px;">★★★★★</span></div>
+      </div>
+      <p class="txt-test">"Ya me llegaron mi terrible tío teiner Muchas gracias es tan elegantes full calidad"</p>
+      <div class="contenedor-fotos-test">
+        <img src="https://i.ibb.co/WW6yxjHg/20251230-194544.jpg" class="llegada-foto" onclick="verImagenSola(this.src)">
+        <img src="https://i.ibb.co/fzqNCyXs/20251230-194404.jpg" class="llegada-foto" onclick="verImagenSola(this.src)">
+      </div>
+    </div>
+
+    <div class="testimonio-card">
+      <div class="cliente-header">
+        <img src="https://i.ibb.co/Zswt0Tk/1767143372157.png" class="cliente-foto">
+        <div><span style="font-weight:bold; font-size:13px;">Christian Efraín</span><br><span style="color:#FFD700; font-size:11px;">★★★★★</span></div>
+      </div>
+      <p class="txt-test">"acabo de recoger mi pedido todo conforme súper calidad Gracias mi adoquín"</p>
+      <div class="contenedor-fotos-test">
+        <img src="https://i.ibb.co/Xx62tRnr/20251230-205823.jpg" class="llegada-foto" onclick="verImagenSola(this.src)">
+      </div>
+    </div>
+
+    <div class="testimonio-card">
+      <div class="cliente-header">
+        <img src="https://i.ibb.co/DP2DYYMQ/file-0000000084f471f5b6f8e4b5006888dd.png" class="cliente-foto">
+        <div><span style="font-weight:bold; font-size:13px;">Percy Quintana</span><br><span style="color:#FFD700; font-size:11px;">★★★★★</span></div>
+      </div>
+      <p class="txt-test">"Chébere manito es tan elegante los techos 100% recomendado super confiables"</p>
+      <div class="contenedor-fotos-test">
+        <img src="https://i.ibb.co/Csz02G1z/file-00000000c464720eb387f9e8f06612df.png" class="llegada-foto" onclick="verImagenSola(this.src)">
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/51983388379?text=Hola%20M&R%20HATS!%20Quiero%20hacer%20una%20consulta" class="btn-flotante" target="_blank">
+     <svg width="35" height="35" fill="currentColor" viewBox="0 0 16 16">
+        <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.601 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+     </svg>
+  </a>
+
+  <div id="modal-container" class="modal">
+    <button class="cerrar-modal" onclick="cerrarSlider()">✕</button>
+    <div id="modal-slider" class="modal-slider"></div>
+  </div>
+
+  <script>
+    function abrirSlider(idGaleria, indiceInicial) {
+      const imagenes = document.querySelectorAll(`#${idGaleria} img`);
+      const slider = document.getElementById('modal-slider');
+      slider.innerHTML = ''; 
+      imagenes.forEach((img) => {
+        const nuevaImg = document.createElement('img');
+        nuevaImg.src = img.src;
+        slider.appendChild(nuevaImg);
+      });
+      document.getElementById('modal-container').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const ancho = slider.clientWidth;
+        slider.scrollLeft = ancho * indiceInicial;
+      }, 50);
+    }
+    function verImagenSola(src) {
+      const slider = document.getElementById('modal-slider');
+      slider.innerHTML = `<img src="${src}">`;
+      document.getElementById('modal-container').style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+    function cerrarSlider() {
+      document.getElementById('modal-container').style.display = 'none';
+      document.body.style.overflow = '';
+    }
+    function enviar(mod, id) {
+      const t = document.getElementById(id).value;
+      const msg = `Hola M&R HATS! Me interesa el modelo *${mod}* en talla *${t}*`;
+      window.location.href = `https://wa.me/51983388379?text=${encodeURIComponent(msg)}`;
+    }
+  </script>
+</body>
+</html>
